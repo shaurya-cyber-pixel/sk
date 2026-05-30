@@ -1,0 +1,144 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaurya Articles</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    margin:0;
+    background:#f4f4f4;
+}
+header{
+    background:#222;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+.editor{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+button:hover{
+    background:#0056b3;
+}
+.article{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+.date{
+    color:gray;
+    font-size:14px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    background:#222;
+    color:white;
+    margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Shaurya Articles</h1>
+<p>Publish and Read Articles</p>
+</header>
+
+<div class="container">
+
+<div class="editor">
+<h2>Create Article</h2>
+<input type="text" id="title" placeholder="Article Title">
+<textarea id="content" rows="8" placeholder="Write your article here..."></textarea>
+<button onclick="publishArticle()">Publish</button>
+</div>
+
+<h2>Published Articles</h2>
+<div id="articles"></div>
+
+</div>
+
+<footer>
+© 2026 Shaurya Articles
+</footer>
+
+<script>
+let articles = JSON.parse(localStorage.getItem("articles")) || [];
+
+function displayArticles(){
+    let container = document.getElementById("articles");
+    container.innerHTML = "";
+
+    articles.reverse().forEach(article=>{
+        container.innerHTML += `
+        <div class="article">
+            <h3>${article.title}</h3>
+            <p class="date">${article.date}</p>
+            <p>${article.content}</p>
+        </div>
+        `;
+    });
+
+    articles.reverse();
+}
+
+function publishArticle(){
+    let title = document.getElementById("title").value;
+    let content = document.getElementById("content").value;
+
+    if(title === "" || content === ""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let article = {
+        title:title,
+        content:content,
+        date:new Date().toLocaleString()
+    };
+
+    articles.push(article);
+    localStorage.setItem("articles", JSON.stringify(articles));
+
+    document.getElementById("title").value="";
+    document.getElementById("content").value="";
+
+    displayArticles();
+}
+
+displayArticles();
+</script>
+
+</body>
+</html>
+```
+
